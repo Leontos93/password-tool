@@ -8,55 +8,53 @@ def check_password_strength(password):
     feedback = []
 
     if len(password) < 8:
-        feedback.append("❌ Пароль занадто короткий (має бути не менше 8 символів).")
+        feedback.append("❌ Password is too short (should be at least 8 characters).")
     elif len(password) >= 12:
         score += 2
-        feedback.append("✅ Чудова довжина (12+ символів).")
+        feedback.append("✅ Excellent length (12+ characters).")
     else:
         score += 1
-        feedback.append("✅ Достатня довжина (8-11 символів).")
+        feedback.append("✅ Sufficient length (8-11 characters).")
 
     if re.search(r"[A-Z]", password):
         score += 1
-        feedback.append("✅ Є великі літери.")
+        feedback.append("✅ Contains uppercase letters.")
     else:
-        feedback.append("❌ Немає великих літер.")
+        feedback.append("❌ Missing uppercase letters.")
 
     if re.search(r"[a-z]", password):
         score += 1
-        feedback.append("✅ Є малі літери.")
+        feedback.append("✅ Contains lowercase letters.")
     else:
-        feedback.append("❌ Немає малих літер.")
+        feedback.append("❌ Missing lowercase letters.")
 
     if re.search(r"[0-9]", password):
         score += 1
-        feedback.append("✅ Є цифри.")
+        feedback.append("✅ Contains digits.")
     else:
-        feedback.append("❌ Немає цифр.")
+        feedback.append("❌ Missing digits.")
 
     if re.search(r"[\W_]", password):
         score += 1
-        feedback.append("✅ Є спеціальні символи.")
+        feedback.append("✅ Contains special characters.")
     else:
-        feedback.append("❌ Немає спеціальних символів.")
+        feedback.append("❌ Missing special characters.")
 
-    # Визначення рівня надійності на основі балів
     if score < 3:
-        strength = "Дуже слабкий"
+        strength = "Very Weak"
     elif score < 4:
-        strength = "Слабкий"
+        strength = "Weak"
     elif score < 5:
-        strength = "Середній"
+        strength = "Medium"
     elif score < 6:
-        strength = "Надійний"
+        strength = "Strong"
     else:
-        strength = "Дуже надійний"
+        strength = "Very Strong"
 
     return strength, feedback
 
 
 def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=True):
-
     all_chars = string.ascii_lowercase
     password_chars = []
 
@@ -86,59 +84,52 @@ def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=Tr
 
 
 def main():
-    print("--- Інструмент для роботи з паролями ---")
+    print("--- Password Tool ---")
     while True:
-        print("\nОберіть дію:")
-        print("1. Перевірити надійність пароля")
-        print("2. Згенерувати новий пароль")
-        print("3. Вийти")
+        print("\nSelect an action:")
+        print("1. Check password strength")
+        print("2. Generate a new password")
+        print("3. Exit")
 
-        choice = input("Ваш вибір (1/2/3): ")
+        choice = input("Your choice (1/2/3): ")
 
         if choice == "1":
-            password = input("Введіть пароль для перевірки: ")
+            password = input("Enter a password to check: ")
             strength, feedback = check_password_strength(password)
-            print(f"\n--- Результат перевірки ---")
-            print(f"Рівень надійності вашого пароля: {strength}")
+            print(f"\n--- Check Result ---")
+            print(f"Your password strength level: {strength}")
             for item in feedback:
                 print(item)
             print("-------------------------")
 
         elif choice == "2":
             try:
-                length = int(
-                    input("Введіть бажану довжину пароля (рекомендовано 12+): ")
-                )
+                length = int(input("Enter desired password length (12+ recommended): "))
                 if length < 4:
-                    print(
-                        "Довжина має бути не менше 4, щоб вмістити всі типи символів."
-                    )
+                    print("Length must be at least 4 to include all character types.")
                     continue
 
-                use_upper = (
-                    input("Використовувати великі літери? (так/ні): ").lower() == "так"
-                )
-                use_digits = input("Використовувати цифри? (так/ні): ").lower() == "так"
+                use_upper = input("Use uppercase letters? (yes/no): ").lower() == "yes"
+                use_digits = input("Use digits? (yes/no): ").lower() == "yes"
                 use_symbols = (
-                    input("Використовувати спеціальні символи? (так/ні): ").lower()
-                    == "так"
+                    input("Use special characters? (yes/no): ").lower() == "yes"
                 )
 
                 new_password = generate_password(
                     length, use_upper, use_digits, use_symbols
                 )
-                print("\n--- Ваш новий пароль ---")
-                print(f"Згенерований пароль: {new_password}")
+                print("\n--- Your New Password ---")
+                print(f"Generated password: {new_password}")
                 print("-------------------------")
 
             except ValueError:
-                print("Помилка: довжина має бути числом.")
+                print("Error: length must be a number.")
 
         elif choice == "3":
-            print("Дякую за використання! До побачення.")
+            print("Thank you for using the tool! Goodbye.")
             break
         else:
-            print("Невірний вибір. Будь ласка, введіть 1, 2 або 3.")
+            print("Invalid choice. Please enter 1, 2, or 3.")
 
 
 if __name__ == "__main__":
