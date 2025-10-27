@@ -1,4 +1,6 @@
 import re
+import string
+import random
 
 
 def check_password_strength(password):
@@ -53,7 +55,31 @@ def check_password_strength(password):
     return strength, feedback
 
 
-print(check_password_strength("456123Bog$$$"))
-print(check_password_strength("456123"))
-print(check_password_strength("456123B"))
-print(check_password_strength("456123Bo"))
+def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=True):
+
+    all_chars = string.ascii_lowercase
+    password_chars = []
+
+    password_chars.append(random.choice(string.ascii_lowercase))
+
+    if use_upper:
+        all_chars += string.ascii_uppercase
+        password_chars.append(random.choice(string.ascii_uppercase))
+
+    if use_digits:
+        all_chars += string.digits
+        password_chars.append(random.choice(string.digits))
+
+    if use_symbols:
+        all_chars += string.punctuation
+        password_chars.append(random.choice(string.punctuation))
+
+    if length < len(password_chars):
+        length = len(password_chars)
+
+    remaining_length = length - len(password_chars)
+    password_chars.extend(random.choices(all_chars, k=remaining_length))
+
+    random.shuffle(password_chars)
+
+    return "".join(password_chars)
