@@ -83,3 +83,63 @@ def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=Tr
     random.shuffle(password_chars)
 
     return "".join(password_chars)
+
+
+def main():
+    print("--- Інструмент для роботи з паролями ---")
+    while True:
+        print("\nОберіть дію:")
+        print("1. Перевірити надійність пароля")
+        print("2. Згенерувати новий пароль")
+        print("3. Вийти")
+
+        choice = input("Ваш вибір (1/2/3): ")
+
+        if choice == "1":
+            password = input("Введіть пароль для перевірки: ")
+            strength, feedback = check_password_strength(password)
+            print(f"\n--- Результат перевірки ---")
+            print(f"Рівень надійності вашого пароля: {strength}")
+            for item in feedback:
+                print(item)
+            print("-------------------------")
+
+        elif choice == "2":
+            try:
+                length = int(
+                    input("Введіть бажану довжину пароля (рекомендовано 12+): ")
+                )
+                if length < 4:
+                    print(
+                        "Довжина має бути не менше 4, щоб вмістити всі типи символів."
+                    )
+                    continue
+
+                use_upper = (
+                    input("Використовувати великі літери? (так/ні): ").lower() == "так"
+                )
+                use_digits = input("Використовувати цифри? (так/ні): ").lower() == "так"
+                use_symbols = (
+                    input("Використовувати спеціальні символи? (так/ні): ").lower()
+                    == "так"
+                )
+
+                new_password = generate_password(
+                    length, use_upper, use_digits, use_symbols
+                )
+                print("\n--- Ваш новий пароль ---")
+                print(f"Згенерований пароль: {new_password}")
+                print("-------------------------")
+
+            except ValueError:
+                print("Помилка: довжина має бути числом.")
+
+        elif choice == "3":
+            print("Дякую за використання! До побачення.")
+            break
+        else:
+            print("Невірний вибір. Будь ласка, введіть 1, 2 або 3.")
+
+
+if __name__ == "__main__":
+    main()
